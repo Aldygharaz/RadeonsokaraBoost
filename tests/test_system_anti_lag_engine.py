@@ -18,12 +18,22 @@ if root not in sys.path:
 class TestSystemAntiLagEngine(unittest.TestCase):
 
     def setUp(self):
-        from core import session_journal
+        from core import session_journal, memory_policy, realtime_game_sentinel
         session_journal.RECOVERY_DONE_EVENT.set()
+        memory_policy.clear_active_games()
+        with realtime_game_sentinel._RESTORE_LOCK:
+            realtime_game_sentinel._SESSION_ACTIVE = False
+        with realtime_game_sentinel._SENTINEL_STATE_LOCK:
+            realtime_game_sentinel._SENTINEL_INSTANCE = None
 
     def tearDown(self):
-        from core import session_journal
+        from core import session_journal, memory_policy, realtime_game_sentinel
         session_journal.RECOVERY_DONE_EVENT.set()
+        memory_policy.clear_active_games()
+        with realtime_game_sentinel._RESTORE_LOCK:
+            realtime_game_sentinel._SESSION_ACTIVE = False
+        with realtime_game_sentinel._SENTINEL_STATE_LOCK:
+            realtime_game_sentinel._SENTINEL_INSTANCE = None
 
     def test_mumu_immutable_guard(self):
         from core.mumu_scrcpy_optimizer import (

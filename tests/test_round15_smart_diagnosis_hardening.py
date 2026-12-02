@@ -36,13 +36,21 @@ class TestRound15SmartDiagnosisHardening(unittest.TestCase):
         cls.app = QApplication.instance() or QApplication(sys.argv)
 
     def setUp(self):
-        from core import memory_policy
+        from core import memory_policy, realtime_game_sentinel
         memory_policy.clear_active_game()
+        with realtime_game_sentinel._RESTORE_LOCK:
+            realtime_game_sentinel._SESSION_ACTIVE = False
+        with realtime_game_sentinel._SENTINEL_STATE_LOCK:
+            realtime_game_sentinel._SENTINEL_INSTANCE = None
         self.wizard = DiagnosisWizardWidget()
 
     def tearDown(self):
-        from core import memory_policy
+        from core import memory_policy, realtime_game_sentinel
         memory_policy.clear_active_game()
+        with realtime_game_sentinel._RESTORE_LOCK:
+            realtime_game_sentinel._SESSION_ACTIVE = False
+        with realtime_game_sentinel._SENTINEL_STATE_LOCK:
+            realtime_game_sentinel._SENTINEL_INSTANCE = None
         if hasattr(self, "wizard") and self.wizard:
             self.wizard.cleanup()
 

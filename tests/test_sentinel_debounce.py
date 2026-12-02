@@ -24,6 +24,14 @@ class TestSentinelDebounce(unittest.TestCase):
         else:
             cls.app = QCoreApplication.instance()
 
+    def tearDown(self):
+        from core import memory_policy, realtime_game_sentinel
+        memory_policy.clear_active_games()
+        with realtime_game_sentinel._RESTORE_LOCK:
+            realtime_game_sentinel._SESSION_ACTIVE = False
+        with realtime_game_sentinel._SENTINEL_STATE_LOCK:
+            realtime_game_sentinel._SENTINEL_INSTANCE = None
+
     def test_transient_launcher_process_under_3s_debounced(self):
         """Verify process alive < 3.0 seconds does NOT trigger heavy boost lock."""
         from core.realtime_game_sentinel import RealtimeGameSentinel
@@ -99,6 +107,7 @@ class TestSentinelDebounce(unittest.TestCase):
 
         # Mark system as boosted (not restored)
         rgs._SYSTEM_RESTORED = False
+        rgs.mark_session_active(source="test")
 
         with patch("core.optimizer.restore_isolated_background_processes") as mock_opt, \
              patch("core.gpu_clock_lock.restore_gpu_clock_floor") as mock_gpu, \

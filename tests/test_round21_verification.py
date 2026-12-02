@@ -180,8 +180,13 @@ class TestR21QtQueuedConnectionBridge(unittest.TestCase):
         t.start()
         t.join(timeout=2.0)
 
-        # Process Qt events
-        self.app.processEvents()
+        # Process Qt events (allow brief queued delivery under parallel load)
+        import time
+        for _ in range(30):
+            self.app.processEvents()
+            if received_results:
+                break
+            time.sleep(0.01)
 
         self.assertEqual(len(received_results), 1)
         self.assertEqual(received_results[0].get("fps"), 117)

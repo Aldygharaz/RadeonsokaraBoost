@@ -18,6 +18,14 @@ from core import realtime_game_sentinel
 
 
 class TestRestoreRace(unittest.TestCase):
+    def tearDown(self):
+        from core import memory_policy, realtime_game_sentinel
+        memory_policy.clear_active_games()
+        with realtime_game_sentinel._RESTORE_LOCK:
+            realtime_game_sentinel._SESSION_ACTIVE = False
+        with realtime_game_sentinel._SENTINEL_STATE_LOCK:
+            realtime_game_sentinel._SENTINEL_INSTANCE = None
+
     def test_generation_counter_increments_and_cancels_stale_restore(self):
         """Verify that a slow restore is aborted if a new session starts (generation mismatch)."""
         gen1 = realtime_game_sentinel.mark_session_active(source="test_game_1")
