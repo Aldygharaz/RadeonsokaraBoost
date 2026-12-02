@@ -1,0 +1,38 @@
+===================================================================
+SOKARA BOOST RADEON - PANDUAN RINGKAS UNTUK TEMAN (PORTABLE EDITION)
+===================================================================
+
+Aplikasi ini bersifat STANDALONE & PORTABEL:
+- TIDAK MEMERLUKAN instalasi Python atau dependensi tambahan.
+- Otomatis mendeteksi CPU (AMD Ryzen / Intel Core) berapapun jumlah core-nya.
+- Otomatis mendeteksi GPU (AMD Radeon / NVIDIA GeForce / Intel Arc).
+- Otomatis mendeteksi refresh rate monitor (60Hz, 144Hz, 165Hz, 240Hz, dll).
+
+-------------------------------------------------------------------
+CARA MENJALANKAN (SANGAT MUDAH):
+-------------------------------------------------------------------
+1. Ekstrak file zip ini ke folder mana saja (contoh: di Desktop atau Drive D:\).
+2. Klik kanan pada file "Run_Boost_Radeon.bat" -> Pilih "Run as administrator"
+   (atau klik kanan "RadeonBoost.exe" -> "Run as administrator").
+3. Jika muncul jendela peringatan Windows (UAC): Klik "Yes".
+4. Aplikasi akan langsung mendeteksi hardware kamu dan membuka Dashboard.
+
+-------------------------------------------------------------------
+TIPS FITUR UTAMA:
+-------------------------------------------------------------------
+1. FRAME PACER (FPS Statis & Anti-Lag):
+   - Masukkan target FPS yang diinginkan (misal: 120, 144, atau 165).
+   - Klik "Start Pacing" untuk mengunci frametime lurus rata tanpa stutter.
+   
+2. PRESET GAMING:
+   - Pilih "Esports Mode" saat ingin fokus performa game maksimal.
+   - Pilih "Streamer Mode" jika bermain game sambil live streaming (OBS/TikTok).
+   - Pilih "Normal Mode" untuk mengembalikan ke alokasi standar Windows.
+
+3. AUDIO SANCTUARY:
+   - Otomatis mengisolasi audio Windows ke thread khusus agar suara game
+     dan Discord tidak pernah patah/kresek.
+
+Jika Windows SmartScreen menampilkan "Windows protected your PC":
+Klik "More info" lalu klik "Run anyway" (karena file dibuild langsung secara lokal).
+===================================================================

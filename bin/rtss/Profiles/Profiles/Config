@@ -1,0 +1,13 @@
+[Settings]
+Skin=default.usf
+FirstRun=0
+StartMinimized=1
+StartWithWindows=0
+ShowTooltips=1
+EnableEncoderServer=1
+Enable64Bit=1
+Use64BitEncoderServer=0
+HidePreCreatedProfiles=1
+
+[Shared]
+Flags=00000001

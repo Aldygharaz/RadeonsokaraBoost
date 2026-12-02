@@ -1,0 +1,183 @@
+# -*- mode: python ; coding: utf-8 -*-
+import os
+os.environ["SOKARA_BUILD"] = "1"
+
+from PyInstaller.utils.hooks import collect_submodules
+
+hidden_core = collect_submodules('core')
+hidden_ui = collect_submodules('ui')
+
+all_hiddenimports = sorted(list(set(
+    hidden_core + hidden_ui + [
+        'ui.debug_inspector_dialog',
+        'ui.sokara_doctor_widget',
+        'ui.in_game_debug_pill',
+        'ui.core_visualizer',
+        'ui.frametime_graph',
+        'ui.lucide_icons',
+        'ui.toast',
+        'ui.analytics_widget',
+        'ui.boost_progress_dialog',
+        'ui.diagnosis_wizard',
+        'ui.frame_pacer_mini_widget',
+        'ui.frame_pacer_widget',
+        'ui.gauges',
+        'ui.guidebook_dialog',
+        'ui.main_window',
+        'ui.mini_overlay',
+        'ui.process_scanner',
+        'ui.profile_config_dialog',
+        'ui.streamer_widget',
+        'ui.telemetry_graph',
+        'ui.theme',
+        'core.debug_inspector',
+        'core.flight_recorder',
+        'core.startup_validator',
+        'core.sokara_doctor',
+        'core.precision_pacer_engine',
+        'core.frame_pacer',
+        'core.frtc_engine',
+        'core.frtc_verifier',
+        'core.streamer_optimizer',
+        'core.streaming_zone_verifier',
+        'core.realtime_game_sentinel',
+        'core.affinity_arbiter',
+        'core.audio_latency',
+        'core.auto_islc',
+        'core.wddm_kernel_sync',
+        'core.present_telemetry_etw',
+        'core.poka_yoke_guardian',
+        'core.tweak_verifier',
+        'core.unreal_pipeline',
+        'core.thermal_shield',
+        'core.cstate_inhibitor',
+        'core.defender_control',
+        'core.self_trimmer',
+        'core.optimizer',
+        'core.timer_irq_lock',
+        'core.hardware_present_engine',
+        'core.dynamic_scheduler',
+        'core.anti_stutter',
+        'core.mumu_scrcpy_optimizer',
+        'core.profiles',
+        'core.fast_zero_paging',
+        'core.amd_sam_optimizer',
+        'core.network_traffic',
+        'core.gpu_clock_governor',
+        'core.gpu_clock_lock',
+        'core.game_art_fetcher',
+        'core.global_hotkeys',
+        'core.session_journal',
+        'core.shader_primer',
+        'core.sound_feedback',
+        'core.dxgi_hardware_sync',
+        'core.msi_injector',
+        'core.io_priority_engine',
+        'core.safe_exec',
+        'core.registry_backup',
+        'core.advanced_kernel',
+        'core.amd_antilag2_pipeline',
+        'core.async_compute_queue',
+        'core.autostart',
+        'core.daemon',
+        'core.deep_ram_optimizer',
+        'core.direct_flip_opt',
+        'core.display_cadence_harmonizer',
+        'core.dns_benchmark',
+        'core.dpc_driver_sniffer',
+        'core.dpc_optimizer',
+        'core.esports_tuning',
+        'core.explorer_sniper',
+        'core.fps_meter',
+        'core.frametime_smoother',
+        'core.game_ini_optimizer',
+        'core.game_mode_shield',
+        'core.game_profiles_db',
+        'core.game_profiles_master',
+        'core.game_scanner',
+        'core.gpu_telemetry',
+        'core.input_latency',
+        'core.inspectre_stripper',
+        'core.latency_tester',
+        'core.memory_booster',
+        'core.memory_compression',
+        'core.memory_policy',
+        'core.native_api',
+        'core.power_modes',
+        'core.probalance',
+        'core.process_api_detector',
+        'core.profile_porter',
+        'core.qos_network_engine',
+        'core.session_analytics',
+        'core.session_watermark',
+        'core.settings_store',
+        'core.shader_inspector',
+        'core.system_restore_guard',
+        'core.telemetry_stripper',
+        'core.telemetry_worker',
+        'core.tessellation_optimizer',
+        'core.tiktok_stream_optimizer',
+        'core.windows_service_suspender',
+        'core.rtss_pacer_engine',
+        'core.pacer_backend',
+        'core.ac_policy',
+        'core.display_vrr',
+        'core.frametime_source',
+        'core.pacer_dispatch',
+        'core.paths',
+        'core.mutation_gate',
+    ]
+)))
+
+import os
+
+rtss_datas = []
+rtss_src_dir = 'bin/rtss'
+if os.path.isdir(rtss_src_dir):
+    for root, dirs, files in os.walk(rtss_src_dir):
+        rel = os.path.relpath(root, rtss_src_dir)
+        if rel == 'Profiles' or rel.startswith('Profiles' + os.sep):
+            continue
+        dest = os.path.join('bin/rtss', rel) if rel != '.' else 'bin/rtss'
+        for f in files:
+            rtss_datas.append((os.path.join(root, f), dest))
+
+spec_datas = [('assets', 'assets'), ('GUIDEBOOK.md', '.')] + rtss_datas
+
+a = Analysis(
+    ['main.py'],
+    pathex=[],
+    binaries=[],
+    datas=spec_datas,
+    hiddenimports=all_hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.datas,
+    [],
+    name='RadeonBoost',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=False,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    uac_admin=True,
+    icon=['assets\\icon.ico'],
+)
